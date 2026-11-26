@@ -1,0 +1,1942 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="aurora">
+  <title>مراجعة الدرس الأول: أنواع الوسائط وخصائصها | منصة كودجي الرقمية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+
+      /* 1. Aurora Dark Tokens */
+      --background: #0c1214;
+      --surface-container-low: #111a1e;
+      --surface-container: #152024;
+      --surface-container-high: #1c2a30;
+
+      --on-surface: #edf3f5;
+      --on-surface-variant: #94a8b0;
+
+      --outline: #38515c;
+      --outline-variant: #213138;
+
+      --primary: #63c7d6;
+      --on-primary: #081214;
+      --primary-container: #163840;
+      --on-primary-container: #c7f0f7;
+      --secondary: #5d7882;
+      --tertiary: #87d69b;
+      --error: #f27474;
+      --on-error: #1a0606;
+
+      /* 2. CodeG & Semantic Accents */
+      --amber: #e8b954;
+      --amber-deep: #b88422;
+      --on-amber: #120d03;
+      --positive: #87d69b;
+      --warning: #e8b954;
+      --focus: #63c7d6;
+
+      /* Fonts */
+      --font-headline: 'Cairo', sans-serif;
+      --font-body: 'Cairo', sans-serif;
+      --font-label: 'Cairo', 'Geist Mono', monospace;
+      --font-mono: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded-sm: 0.375rem;
+      --rounded: 0.5rem;
+      --rounded-lg: 0.75rem;
+      --rounded-xl: 1rem;
+      --rounded-full: 9999px;
+
+      /* Effects */
+      --hairline: 1px solid var(--outline-variant);
+      --hairline-strong: 1px solid var(--outline);
+      --panel-gradient: linear-gradient(180deg, #162226 0%, #111a1e 100%);
+      --header-gradient: linear-gradient(135deg, #0b1418 0%, #132833 55%, #163840 100%);
+      --banner-gradient: linear-gradient(145deg, #152227 0%, #10191d 100%);
+      --primary-btn-gradient: linear-gradient(135deg, #4db8c9 0%, #63c7d6 100%);
+      --amber-glow: radial-gradient(circle at 12% 20%, rgba(232, 185, 84, 0.12), transparent 52%);
+      --cyan-glow: radial-gradient(circle at 88% 80%, rgba(99, 199, 214, 0.14), transparent 55%);
+      --sage-tint: color-mix(in srgb, var(--tertiary) 13%, transparent);
+      --sage-border: color-mix(in srgb, var(--tertiary) 40%, transparent);
+      --cyan-tint: color-mix(in srgb, var(--primary) 13%, transparent);
+      --cyan-border: color-mix(in srgb, var(--primary) 38%, transparent);
+      --amber-tint: color-mix(in srgb, var(--amber) 14%, transparent);
+      --amber-border: color-mix(in srgb, var(--amber) 42%, transparent);
+      --error-tint: color-mix(in srgb, var(--error) 14%, transparent);
+      --error-border: color-mix(in srgb, var(--error) 45%, transparent);
+      --shadow-soft: 0 8px 24px rgba(4, 9, 12, 0.35);
+
+      /* Type scale */
+      --display-size: clamp(1.5rem, 1.2rem + 1.4vw, 2.15rem);
+      --headline-size: clamp(1.25rem, 1.05rem + 0.8vw, 1.65rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.2vw, 1.0625rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.15vw, 0.85rem);
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      scroll-behavior: smooth;
+    }
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+    header {
+      position: static !important;
+    }
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+    :focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Header */
+    .site-header {
+      background-color: var(--surface-container-low);
+      background-image: var(--amber-glow), var(--cyan-glow), var(--header-gradient);
+      border-bottom: 3px solid var(--amber);
+      padding: var(--space-lg) var(--space-md);
+      box-shadow: var(--shadow-soft);
+    }
+    .header-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-lg);
+      flex-wrap: wrap;
+    }
+    .logo-circle {
+      width: 82px;
+      height: 82px;
+      border-radius: var(--rounded-full);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform var(--dur-short) var(--ease-out);
+    }
+    .logo-circle:hover {
+      transform: scale(1.04);
+    }
+    .logo-codeg {
+      background: var(--primary-container);
+      border: 3px solid var(--primary);
+      color: var(--on-primary-container);
+      box-shadow: 0 0 24px var(--cyan-tint);
+    }
+    .logo-instructor {
+      background: var(--amber-tint);
+      border: 3px solid var(--amber);
+      color: var(--amber);
+      box-shadow: 0 0 24px var(--amber-tint);
+    }
+    .logo-sub {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      margin-top: 2px;
+      color: var(--on-surface);
+    }
+    .header-text {
+      flex: 1;
+      min-width: 240px;
+      text-align: right;
+    }
+    .platform-name {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 900;
+      line-height: 1.2;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs) 0;
+    }
+    .platform-name-accent {
+      color: var(--amber);
+    }
+    .platform-tagline {
+      font-size: var(--subhead-size);
+      color: var(--on-surface-variant);
+      font-weight: 600;
+      margin: 0 0 var(--space-sm) 0;
+    }
+    .instructor-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      background: var(--amber-tint);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+    .instructor-phone {
+      color: var(--primary);
+      font-family: var(--font-mono);
+      font-weight: 600;
+    }
+    .header-badges {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+      padding-top: var(--space-xs);
+    }
+    .badge {
+      background: var(--surface-container-high);
+      border: var(--hairline-strong);
+      color: var(--on-surface);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1020px;
+      margin: var(--space-lg) auto var(--space-2xl) auto;
+      padding: 0 var(--space-md);
+    }
+    .container * {
+      min-width: 0;
+    }
+
+    /* Lesson Banner */
+    .lesson-banner {
+      background: var(--banner-gradient);
+      border: var(--hairline);
+      border-right: 5px solid var(--primary);
+      border-radius: var(--rounded-xl);
+      padding: var(--space-lg) var(--space-xl);
+      margin-bottom: var(--space-lg);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .lesson-banner h1 {
+      font-size: var(--headline-size);
+      font-weight: 900;
+      color: var(--primary);
+      line-height: 1.3;
+      margin: 0;
+    }
+    .lesson-banner p {
+      color: var(--on-surface-variant);
+      font-size: var(--body-size);
+      font-weight: 600;
+      margin: 0;
+    }
+
+    /* Control & Progress Bar */
+    .study-bar {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin-bottom: var(--space-xl);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .study-nav {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container-high);
+      border: var(--hairline-strong);
+      color: var(--on-surface);
+      text-decoration: none;
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .nav-pill:hover {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .study-stats {
+      display: flex;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .stat-chip {
+      background: var(--background);
+      border: var(--hairline);
+      border-radius: var(--rounded);
+      padding: var(--space-xs) var(--space-md);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    .stat-chip strong {
+      color: var(--tertiary);
+      font-family: var(--font-mono);
+    }
+    .btn-secondary {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      background: transparent;
+      border: var(--hairline-strong);
+      color: var(--on-surface);
+      font-size: var(--label-size);
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .btn-secondary:hover {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* Section Title */
+    .section-title {
+      background: var(--panel-gradient);
+      border: var(--hairline-strong);
+      border-right: 5px solid var(--amber);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      margin: var(--space-xl) 0 var(--space-lg) 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+    .section-title h2 {
+      margin: 0;
+      font-size: var(--headline-size);
+      font-weight: 800;
+      color: var(--on-surface);
+    }
+    .count-badge {
+      background: var(--amber-tint);
+      border: 1px solid var(--amber-border);
+      color: var(--amber);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 800;
+    }
+
+    /* Question Cards */
+    .q-card-wrap {
+      container-type: inline-size;
+      margin-bottom: var(--space-md);
+    }
+    .q-card {
+      background: var(--panel-gradient);
+      border: var(--hairline);
+      border-right: 4px solid var(--primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      transition: border-color var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+    .q-card:hover {
+      border-color: var(--outline);
+      transform: translateY(-1px);
+    }
+    .q-card.essay-card {
+      border-right-color: var(--amber);
+    }
+    .q-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .q-num {
+      font-family: var(--font-mono);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--primary);
+      background: var(--cyan-tint);
+      border: 1px solid var(--cyan-border);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-sm);
+    }
+    .essay-card .q-num {
+      color: var(--amber);
+      background: var(--amber-tint);
+      border-color: var(--amber-border);
+    }
+    .q-tag {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      background: var(--background);
+      border: var(--hairline);
+      padding: 2px var(--space-sm);
+      border-radius: var(--rounded-sm);
+    }
+    .q-text {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--on-surface);
+      margin-bottom: var(--space-md);
+      line-height: 1.65;
+      max-width: 72ch;
+    }
+
+    /* Options Grid */
+    .options-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    @container (max-width: 600px) {
+      .options-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    .opt-item {
+      width: 100%;
+      text-align: right;
+      min-height: 44px;
+      background: var(--background);
+      border: var(--hairline);
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      font-weight: 600;
+      line-height: 1.5;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .opt-item:hover {
+      background: var(--surface-container-high);
+      border-color: var(--primary);
+    }
+    .opt-item.opt-correct {
+      background: var(--sage-tint);
+      border-color: var(--tertiary);
+      color: var(--tertiary);
+    }
+    .opt-item.opt-wrong {
+      background: var(--error-tint);
+      border-color: var(--error);
+      color: var(--error);
+    }
+
+    /* Toggle Button */
+    .card-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-wrap: wrap;
+    }
+    .btn-toggle {
+      min-height: 44px;
+      background: var(--primary-btn-gradient);
+      color: var(--on-primary);
+      border: none;
+      padding: var(--space-xs) var(--space-lg);
+      border-radius: var(--rounded-full);
+      font-size: var(--label-size);
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-xs);
+      transition: transform var(--dur-micro) var(--ease-out), opacity var(--dur-micro) var(--ease-out);
+    }
+    .btn-toggle:hover {
+      transform: translateY(-1px);
+      opacity: 0.94;
+    }
+    .btn-toggle[aria-expanded="true"] {
+      background: var(--surface-container-high);
+      color: var(--primary);
+      border: 1px solid var(--cyan-border);
+    }
+    .feedback-pill {
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded);
+      display: none;
+    }
+    .feedback-pill.is-correct {
+      display: inline-flex;
+      background: var(--sage-tint);
+      color: var(--tertiary);
+      border: 1px solid var(--sage-border);
+    }
+    .feedback-pill.is-wrong {
+      display: inline-flex;
+      background: var(--error-tint);
+      color: var(--error);
+      border: 1px solid var(--error-border);
+    }
+
+    /* Answer Boxes */
+    .answer-box {
+      display: none;
+      margin-top: var(--space-md);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: var(--rounded);
+      line-height: 1.75;
+      animation: fadeSlide var(--dur-short) var(--ease-out);
+    }
+    .answer-box.is-open {
+      display: block;
+    }
+    .mcq-answer {
+      background: var(--sage-tint);
+      border: 1px solid var(--sage-border);
+      border-right: 4px solid var(--tertiary);
+      color: var(--on-surface);
+      font-weight: 700;
+    }
+    .mcq-answer-lead {
+      color: var(--tertiary);
+    }
+    .essay-answer {
+      background: var(--background);
+      border: 1px solid var(--cyan-border);
+      border-right: 4px solid var(--primary);
+      color: var(--on-surface);
+      font-size: var(--body-size);
+    }
+    .essay-answer strong {
+      color: var(--primary);
+      font-weight: 800;
+    }
+    .essay-answer ul {
+      margin: var(--space-xs) 0 0 0;
+      padding-right: var(--space-lg);
+    }
+    .essay-answer li {
+      margin-bottom: var(--space-xs);
+    }
+
+    @keyframes fadeSlide {
+      from {
+        opacity: 0;
+        transform: translateY(-6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Footer */
+    .site-footer {
+      background: var(--surface-container-low);
+      border-top: 3px solid var(--amber);
+      padding: var(--space-xl) var(--space-md);
+      text-align: center;
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+    .footer-title {
+      font-size: var(--body-size);
+      color: var(--on-surface);
+      margin-bottom: var(--space-xs);
+    }
+    .footer-title strong {
+      color: var(--amber);
+      font-weight: 800;
+    }
+    .footer-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+      margin: var(--space-sm) 0;
+    }
+    .contact-badge {
+      background: var(--primary-container);
+      border: 1px solid var(--cyan-border);
+      color: var(--on-primary-container);
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-mono);
+      font-weight: 600;
+    }
+    .sources-note {
+      margin-top: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: var(--label-size);
+    }
+
+    /* Mobile breakpoint */
+    @media (max-width: 640px) {
+      .header-top {
+        flex-direction: column;
+        text-align: center;
+      }
+      .header-text {
+        text-align: center;
+      }
+      .logo-circle {
+        width: 68px;
+        height: 68px;
+      }
+      .lesson-banner {
+        padding: var(--space-md);
+      }
+      .study-bar {
+        padding: var(--space-md);
+      }
+      .q-card {
+        padding: var(--space-md);
+      }
+      .btn-toggle {
+        width: 100%;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== HEADER ========== -->
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="logo-circle logo-codeg" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+            <line x1="14" y1="4" x2="10" y2="20"></line>
+          </svg>
+          <span class="logo-sub">CodeG</span>
+        </div>
+
+        <div class="header-text">
+          <div class="platform-name">🧠 منصة <span class="platform-name-accent">كودجي</span> الرقمية</div>
+          <div class="platform-tagline">مراجعة الدرس الأول من الوحدة الرابعة: أنواع الوسائط وخصائصها</div>
+          <div class="instructor-pill">
+            <span>إعداد: مهندس أندرو مجدي</span>
+            <span>|</span>
+            <bdi dir="ltr" class="instructor-phone">01285529570</bdi>
+          </div>
+        </div>
+
+        <div class="logo-circle logo-instructor" aria-hidden="true">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="4" width="20" height="14" rx="2"></rect>
+            <path d="M8 21h8"></path>
+            <path d="M12 18v3"></path>
+            <polygon points="10 8.5 15 11 10 13.5 10 8.5"></polygon>
+          </svg>
+          <span class="logo-sub">MEDIA</span>
+        </div>
+      </div>
+
+      <div class="header-badges">
+        <span class="badge">📘 الوحدة الرابعة</span>
+        <span class="badge">📺 الدرس الأول: أنواع الوسائط وخصائصها</span>
+        <span class="badge">🇪🇬 مصر</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="lesson-banner" aria-label="عنوان الدرس">
+      <h1>📺 أنواع الوسائط وخصائصها — الأسئلة الأسبوعية والمراجعة الشاملة</h1>
+      <p>الصف الثاني الثانوي — منهج البرمجة والذكاء الاصطناعي (الكتاب المدرسي + كتاب التقييمات والأداءات)</p>
+    </section>
+
+    <section class="study-bar" aria-label="أدوات المراجعة السريعة">
+      <div class="study-nav">
+        <button type="button" class="nav-pill" onclick="jumpToSection('sec-mcq')">📝 الاختيار من متعدد (30)</button>
+        <button type="button" class="nav-pill" onclick="jumpToSection('sec-essay')">✍️ الأسئلة المقالية (20)</button>
+        <button type="button" class="btn-secondary" id="toggle-all-btn" onclick="toggleAllAnswers()">👁️ إظهار جميع الإجابات</button>
+        <button type="button" class="btn-secondary" onclick="resetProgress()">🔄 إعادة التعيين</button>
+      </div>
+      <div class="study-stats">
+        <div class="stat-chip">تم الحل (اختياري): <strong id="stat-answered">0 / 30</strong></div>
+        <div class="stat-chip">إجابات صحيحة: <strong id="stat-correct">0</strong></div>
+      </div>
+    </section>
+
+    <!-- ========== SECTION 1: MCQ ========== -->
+    <div id="sec-mcq" class="section-title">
+      <h2>📝 أولاً: أسئلة الاختيار من متعدد</h2>
+      <span class="count-badge">30 سؤالاً</span>
+    </div>
+
+    <!-- MCQ 1 -->
+    <div class="q-card-wrap">
+      <article class="q-card" data-mcq="1" data-answer="1">
+        <div class="q-meta">
+          <span class="q-num">سؤال 01 / 30</span>
+          <span class="q-tag">الوسائط التقليدية</span>
+        </div>
+        <div class="q-text">1. الوسيلة الإعلامية التي تجمع بين الفيديو والصوت، وعادةً ما يكون الاتصال فيها من المرسل إلى المتلقي للوصول إلى جمهور كبير في وقت واحد هي:</div>
+        <div class="options-grid">
+          <button type="button" class="opt-item" onclick="chooseOption(1, 0)">أ) الصحيفة المطبوعة</button>
+          <button type="button" class="opt-item" onclick="chooseOption(1, 1)">ب) التلفزيون</button>
+          <button type="button" class="opt-item" onclick="chooseOption(1, 2)">ج) الراديو</button>
+          <button type="button" class="opt-item" onclick="chooseOption(1, 3)">د) البريد الإلكتروني</button>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('mcq-1', this)">👁️ إظهار الإجابة</button>
+          <span class="feedback-pill" id="fb-1"></span>
+        </div>
+        <div id="mcq-1" class="answer-box mcq-answer"><span class="mcq-answer-lead">✔ الإجابة الصحيحة:</span> ب) التلفزيون</div>
+      </article>
+    </div>
+
+    <!-- MCQ 2 -->
+    <div class="q-card-wrap">
+      <article class="q-card" data-mcq="2" data-answer="1">
+        <div class="q-meta">
+          <span class="q-num">سؤال 02 / 30</span>
+          <span class="q-tag">الوسائط التقليدية</span>
+        </div>
+        <div class="q-text">2. أي من الوسائط التالية يعتمد على نقل الصوت فقط، ويمكن الاستماع إليه أثناء التنقل أو أداء مهام أخرى بحسب التغطية ووسيلة الاستقبال؟</div>
+        <div class="options-grid">
+          <button type="button" class="opt-item" onclick="chooseOption(2, 0)">أ) التلفزيون</button>
+          <button type="button" class="opt-item" onclick="chooseOption(2, 1)">ب) الراديو</button>
+          <button type="button" class="opt-item" onclick="chooseOption(2, 2)">ج) الصحيفة</button>
+          <button type="button" class="opt-item" onclick="chooseOption(2, 3)">د) الموقع الإلكتروني</button>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('mcq-2', this)">👁️ إظهار الإجابة</button>
+          <span class="feedback-pill" id="fb-2"></span>
+        </div>
+        <div id="mcq-2" class="answer-box mcq-answer"><span class="mcq-answer-lead">✔ الإجابة الصحيحة:</span> ب) الراديو</div>
+      </article>
+    </div>
+
+    <!-- MCQ 3 -->
+    <div class="q-card-wrap">
+      <article class="q-card" data-mcq="3" data-answer="2">
+        <div class="q-meta">
+          <span class="q-num">سؤال 03 / 30</span>
+          <span class="q-tag">الوسائط المطبوعة</span>
+        </div>
+        <div class="q-text">3. وسيلة إعلامية تتكون من نص وصور، وتبقى موجودة مادياً كوسيلة مطبوعة يمكن قراءتها دون اتصال بالإنترنت، هي:</div>
+        <div class="options-grid">
+          <button type="button" class="opt-item" onclick="chooseOption(3, 0)">أ) وسائل التواصل الاجتماعي</button>
+          <button type="button" class="opt-item" onclick="chooseOption(3, 1)">ب) الموقع الإلكتروني</button>
+          <button type="button" class="opt-item" onclick="chooseOption(3, 2)">ج) الصحيفة</button>
+          <button type="button" class="opt-item" onclick="chooseOption(3, 3)">د) الراديو</button>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('mcq-3', this)">👁️ إظهار الإجابة</button>
+          <span class="feedback-pill" id="fb-3"></span>
+        </div>
+        <div id="mcq-3" class="answer-box mcq-answer"><span class="mcq-answer-lead">✔ الإجابة الصحيحة:</span> ج) الصحيفة</div>
+      </article>
+    </div>
+
+    <!-- MCQ 4 -->
+    <div class="q-card-wrap">
+      <article class="q-card" data-mcq="4" data-answer="0">
+        <div class="q-meta">
+          <span class="q-num">سؤال 04 / 30</span>
+          <span class="q-tag">اتجاه الاتصال</span>
+        </div>
+        <div class="q-text">4. ماذا يُقصد بمصطلح «الاتصال أحادي الاتجاه» <bdi dir="ltr">(One-way)</bdi> في وسائل الإعلام؟</div>
+        <div class="options-grid">
+          <button type="button" class="opt-item" onclick="chooseOption(4, 0)">أ) اتصال يكون من المرسل إلى المستقبل فقط دون إتاحة رد مباشر</button>
+          <button type="button" class="opt-item" onclick="chooseOption(4, 1)">ب) اتصال يسمح للمستخدمين بالنشر والتعليق والتفاعل</button>
+          <button type="button" class="opt-item" onclick="chooseOption(4, 2)">ج) اتصال يعتمد على النماذج الإلكترونية التفاعلية</button>
+          <button type="button" class="opt-item" onclick="chooseOption(4, 3)">د) تبادل الرسائل المباشرة بين طرفين</button>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('mcq-4', this)">👁️ إظهار الإجابة</button>
+          <span class="feedback-pill" id="fb-4"></span>
+        </div>
+        <div id="mcq-4" class="answer-box mcq-answer"><span class="mcq-answer-lead">✔ الإجابة الصحيحة:</span> أ) اتصال يكون من المرسل إلى المستقبل فقط دون إتاحة رد مباشر</div>
+      </article>
+    </div>
+
+    <!-- MCQ 5 -->
+    <div class="q-card-wrap">
+      <article class="q-card" data-mcq="5" data-answer="1">
+        <div class="q-meta">
+          <span class="q-num">سؤال 05 / 30</span>
+          <span class="q-tag">اتجاه الاتصال</span>
+        </div>
+        <div class="q-text">5. ماذا يُقصد بمصطلح «الاتصال ثنائي الاتجاه» <bdi dir="ltr">(Two-way)</bdi> في الوسائط الرقمية؟</div>
+        <div class="options-grid">
+          <button type="button" class="opt-item" onclick="chooseOption(5, 0)">أ) بث المحتوى المرئي لجمهور كبير دون تعليقات</button>
+          <button type="button" class="opt-item" onclick="chooseOption(5, 1)">ب) إمكانية الاستجابة والمشاركة من قِبل المستخدمين من خلال النماذج والتعليقات</button>
+          <button type="button" class="opt-item" onclick="chooseOption(5, 2)">ج) قراءة محتوى مطبوع على الورق دون أي اتصال بالإنترنت</button>
+          <button type="button" class="opt-item" onclick="chooseOption(5, 3)">د) الاستماع إلى البث الصوتي أثناء أداء مهام أخرى</button>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('mcq-5', this)">👁️ إظهار الإجابة</button>
+          <span class="feedback-pill" id="fb-5"></span>
+        </div>
+        <div id="mcq-5" class="answer-box mcq-answer"><span class="mcq-answer-lead">✔ الإجابة الصحيحة:</span> ب) إمكانية الاستجابة والمشاركة من قِبل المستخدمين من خلال النماذج والتعليقات</div>
+      </article>
+    </div>
+
+    <!-- MCQ 6 -->
+    <div class="q-card-wrap">
+      <article class="q-card" data-mcq="6" data-answer="1">
+        <div class="q-meta">
+          <span class="q-num">سؤال 06 / 30</span>
+          <span class="q-tag">المواقع الإلكترونية</span>
+        </div>
+        <div class="q-text">6. من الخصائص الأساسية للموقع الإلكتروني أنه:</div>
+        <div class="options-grid">
+          <button type="button" class="opt-item" onclick="chooseOption(6, 0)">أ) ينقل الصوت فقط ولا يدعم النصوص أو الصور</button>
+          <button type="button" class="opt-item" onclick="chooseOption(6, 1)">ب) اتجاه واحد أساساً، لكن التفاعل ثنائي الاتجاه ممكن عبر النماذج والتعليقات</button>
+          <button type="button" class="opt-item" onclick="chooseOption(6, 2)">ج) لا يمكن تحديث محتواه أبداً بعد النشر الأول</button>
+          <button type="button" class="opt-item" onclick="chooseOption(6, 3)">د) يبقى موجوداً مادياً كوسيلة ورقية مطبوعة</button>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('mcq-6', this)">👁️ إظهار الإجابة</button>
+          <span class="feedback-pill" id="fb-6"></span>
+        </div>
+        <div id="mcq-6" class="answer-box mcq-answer"><span class="mcq-answer-lead">✔ الإجابة الصحيحة:</span> ب) اتجاه واحد أساساً، لكن التفاعل ثنائي الاتجاه ممكن عبر النماذج والتعليقات</div>
+      </article>
+    </div>
+
+    <!-- MCQ 7 -->
+    <div class="q-card-wrap">
+      <article class="q-card" data-mcq="7" data-answer="2">
+        <div class="q-meta">
+          <span class="q-num">سؤال 07 / 30</span>
+          <span class="q-tag">الوسائط الرقمية</span>
+        </div>
+        <div class="q-text">7. ما الذي يميز «وسائل التواصل الاجتماعي» عن الوسائط التقليدية مثل التلفزيون والراديو؟</div>
+        <div class="options-grid">
+          <button type="button" class="opt-item" onclick="chooseOption(7, 0)">أ) تقتصر على اتجاه واحد من المرسل إلى المستقبل</button>
+          <button type="button" class="opt-item" onclick="chooseOption(7, 1)">ب) كونها وسيلة مطبوعة تبقى موجودة مادياً دون كهرباء</button>
+          <button type="button" class="opt-item" onclick="chooseOption(7, 2)">ج) قدرتها على نشر المعلومات بسرعة وتمكين المستخدمين من النشر والمشاركة والتفاعل</button>
+          <button type="button" class="opt-item" onclick="chooseOption(7, 3)">د) نقل الصوت فقط دون أي صور أو نصوص</button>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('mcq-7', this)">👁️ إظهار الإجابة</button>
+          <span class="feedback-pill" id="fb-7"></span>
+        </div>
+        <div id="mcq-7" class="answer-box mcq-answer"><span class="mcq-answer-lead">✔ الإجابة الصحيحة:</span> ج) قدرتها على نشر المعلومات بسرعة وتمكين المستخدمين من النشر والمشاركة والتفاعل</div>
+      </article>
+    </div>
+
+    <!-- MCQ 8 -->
+    <div class="q-card-wrap">
+      <article class="q-card" data-mcq="8" data-answer="2">
+        <div class="q-meta">
+          <span class="q-num">سؤال 08 / 30</span>
+          <span class="q-tag">المحتوى المنقول</span>
+        </div>
+        <div class="q-text">8. أي من العناصر التالية يصف المعلومات التي يمكن نقلها عبر الموقع الإلكتروني ووسائل التواصل الاجتماعي معاً؟</div>
+        <div class="options-grid">
+          <button type="button" class="opt-item" onclick="chooseOption(8, 0)">أ) الصوت فقط</button>
+          <button type="button" class="opt-item" onclick="chooseOption(8, 1)">ب) النص والصور المطبوعة فقط</button>
+          <button type="button" class="opt-item" onclick="chooseOption(8, 2)">ج) النص والصور والفيديو والصوت</button>
+          <button type="button" class="opt-item" onclick="chooseOption(8, 3)">د) النصوص البرمجية دون وسائط</button>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('mcq-8', this)">👁️ إظهار الإجابة</button>
+          <span class="feedback-pill" id="fb-8"></span>
+        </div>
+        <div id="mcq-8" class="answer-box mcq-answer"><span class="mcq-answer-lead">✔ الإجابة الصحيحة:</span> ج) النص والصور والفيديو والصوت</div>
+      </article>
+    </div>
+
+    <!-- MCQ 9 -->
+    <div class="q-card-wrap">
+      <article class="q-card" data-mcq="9" data-answer="0">
+        <div class="q-meta">
+          <span class="q-num">سؤال 09 / 30</span>
+          <span class="q-tag">نقاط قوة المواقع</span>
+        </div>
+        <div class="q-text">9. أي من الخيارات التالية يُعد من نقاط القوة الرئيسية للمواقع الإلكترونية؟</div>
+        <div class="options-grid">
+          <button type="button" class="opt-item" onclick="chooseOption(9, 0)">أ) يمكن تحديث المعلومات فيها في أي وقت والوصول إليها من أي مكان يتوفر فيه اتصال مناسب بالشبكة</button>
+          <button type="button" class="opt-item" onclick="chooseOption(9, 1)">ب) تقتصر على اتجاه واحد دائم ولا تقبل النماذج أو التعليقات</button>
+          <button type="button" class="opt-item" onclick="chooseOption(9, 2)">ج) لا يمكن عرض الصور أو مقاطع الفيديو فيها</button>
+          <button type="button" class="opt-item" onclick="chooseOption(9, 3)">د) تعمل ورقياً دون أجهزة حاسوب أو هواتف</button>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('mcq-9', this)">👁️ إظهار الإجابة</button>
+          <span class="feedback-pill" id="fb-9"></span>
+        </div>
+        <div id="mcq-9" class="answer-box mcq-answer"><span class="mcq-answer-lead">✔ الإجابة الصحيحة:</span> أ) يمكن تحديث المعلومات فيها في أي وقت والوصول إليها من أي مكان يتوفر فيه اتصال مناسب بالشبكة</div>
+      </article>
+    </div>
+
+    <!-- MCQ 10 -->
+    <div class="q-card-wrap">
+      <article class="q-card" data-mcq="10" data-answer="2">
+        <div class="q-meta">
+          <span class="q-num">سؤال 10 / 30</span>
+          <span class="q-tag">تمييز الخصائص</span>
+        </div>
+        <div class="q-text">10. من بين الخيارات التالية، اختر العبارة التي لا تمثل خاصية مناسبة للمواقع الإلكترونية:</div>
+        <div class="options-grid">
+          <button type="button" class="opt-item" onclick="chooseOption(10, 0)">أ) يمكن تحديث المعلومات في أي وقت</button>
+          <button type="button" class="opt-item" onclick="chooseOption(10, 1)">ب) يمكن الجمع بين النص والصور والفيديو وعرضها معاً</button>
+          <button type="button" class="opt-item" onclick="chooseOption(10, 2)">ج) تصل المعلومات تلقائياً إلى المستخدمين دون أن يصلوا إليها بأنفسهم عادةً</button>
+          <button type="button" class="opt-item" onclick="chooseOption(10, 3)">د) التفاعل ثنائي الاتجاه ممكن من خلال النماذج والتعليقات</button>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('mcq-10', this)">👁️ إظهار الإجابة</button>
+          <span class="feedback-pill" id="fb-10"></span>
+        </div>
+        <div id="mcq-10" class="answer-box mcq-answer"><span class="mcq-answer-lead">✔ الإجابة الصحيحة:</span> ج) تصل المعلومات تلقائياً إلى المستخدمين دون أن يصلوا إليها بأنفسهم عادةً</div>
+      </article>
+    </div>
+
+    <!-- MCQ 11 -->
+    <div class="q-card-wrap">
+      <article class="q-card" data-mcq="11" data-answer="1">
+        <div class="q-meta">
+          <span class="q-num">سؤال 11 / 30</span>
+          <span class="q-tag">قيود المواقع</span>
+        </div>
+        <div class="q-text">11. ما هي إحدى قيود المواقع الإلكترونية الموضحة في الدرس؟</div>
+        <div class="options-grid">
+          <button type="button" class="opt-item" onclick="chooseOption(11, 0)">أ) لا يمكن تحديث معلوماتها بعد إنشائها</button>
+          <button type="button" class="opt-item" onclick="chooseOption(11, 1)">ب) تحتاج معظم وظائفها إلى اتصال بالشبكة</button>
+          <button type="button" class="opt-item" onclick="chooseOption(11, 2)">ج) تفتقر إلى إمكانية التفاعل ثنائي الاتجاه</button>
+          <button type="button" class="opt-item" onclick="chooseOption(11, 3)">د) تقتصر على عرض النصوص فقط دون الوسائط المتعددة</button>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('mcq-11', this)">👁️ إظهار الإجابة</button>
+          <span class="feedback-pill" id="fb-11"></span>
+        </div>
+        <div id="mcq-11" class="answer-box mcq-answer"><span class="mcq-answer-lead">✔ الإجابة الصحيحة:</span> ب) تحتاج معظم وظائفها إلى اتصال بالشبكة</div>
+      </article>
+    </div>
+
+    <!-- MCQ 12 -->
+    <div class="q-card-wrap">
+      <article class="q-card" data-mcq="12" data-answer="0">
+        <div class="q-meta">
+          <span class="q-num">سؤال 12 / 30</span>
+          <span class="q-tag">قيود المواقع</span>
+        </div>
+        <div class="q-text">12. من قيود المواقع الإلكترونية فيما يتعلق بوصول المستخدم إلى المحتوى أنه:</div>
+        <div class="options-grid">
+          <button type="button" class="opt-item" onclick="chooseOption(12, 0)">أ) غالباً يحتاج المستخدم إلى فتح الموقع للوصول إلى محتواه ما لم تستخدم الخدمة إشعارات أو قنوات أخرى</button>
+          <button type="button" class="opt-item" onclick="chooseOption(12, 1)">ب) يستحيل الوصول إليه عبر متصفحات الهواتف المحمولة</button>
+          <button type="button" class="opt-item" onclick="chooseOption(12, 2)">ج) عدم إمكانية دمج الصور والنصوص معاً</button>
+          <button type="button" class="opt-item" onclick="chooseOption(12, 3)">د) كونه وسيلة مطبوعة ورقية بالكامل</button>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('mcq-12', this)">👁️ إظهار الإجابة</button>
+          <span class="feedback-pill" id="fb-12"></span>
+        </div>
+        <div id="mcq-12" class="answer-box mcq-answer"><span class="mcq-answer-lead">✔ الإجابة الصحيحة:</span> أ) غالباً يحتاج المستخدم إلى فتح الموقع للوصول إلى محتواه ما لم تستخدم الخدمة إشعارات أو قنوات أخرى</div>
+      </article>
+    </div>
+
+    <!-- MCQ 13 -->
+    <div class="q-card-wrap">
+      <article class="q-card" data-mcq="13" data-answer="1">
+        <div class="q-meta">
+          <span class="q-num">سؤال 13 / 30</span>
+          <span class="q-tag">أداء المواقع</span>
+        </div>
+        <div class="q-text">13. يرتبط القيد الثالث للمواقع الإلكترونية بـ:</div>
+        <div class="options-grid">
+          <button type="button" class="opt-item" onclick="chooseOption(13, 0)">أ) عدم صلاحيته لعرض تفاصيل المنتجات</button>
+          <button type="button" class="opt-item" onclick="chooseOption(13, 1)">ب) اختلاف سرعة العرض والتحميل حسب جهاز المستخدم وبيئة الشبكة</button>
+          <button type="button" class="opt-item" onclick="chooseOption(13, 2)">ج) قصر استخدامه على الصحفيين فقط</button>
+          <button type="button" class="opt-item" onclick="chooseOption(13, 3)">د) اقتصاره على نقل الصوت أثناء القيادة</button>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('mcq-13', this)">👁️ إظهار الإجابة</button>
+          <span class="feedback-pill" id="fb-13"></span>
+        </div>
+        <div id="mcq-13" class="answer-box mcq-answer"><span class="mcq-answer-lead">✔ الإجابة الصحيحة:</span> ب) اختلاف سرعة العرض والتحميل حسب جهاز المستخدم وبيئة الشبكة</div>
+      </article>
+    </div>
+
+    <!-- MCQ 14 -->
+    <div class="q-card-wrap">
+      <article class="q-card" data-mcq="14" data-answer="2">
+        <div class="q-meta">
+          <span class="q-num">سؤال 14 / 30</span>
+          <span class="q-tag">اختيار الوسيلة</span>
+        </div>
+        <div class="q-text">14. ما هي الوسيلة الأنسب إذا كان الغرض هو إتاحة كمية كبيرة من المعلومات وتفاصيلها وتنظيمها في صفحات وأقسام متعددة للاطلاع عليها في أي وقت؟</div>
+        <div class="options-grid">
+          <button type="button" class="opt-item" onclick="chooseOption(14, 0)">أ) الراديو</button>
+          <button type="button" class="opt-item" onclick="chooseOption(14, 1)">ب) الصحيفة المطبوعة</button>
+          <button type="button" class="opt-item" onclick="chooseOption(14, 2)">ج) الموقع الإلكتروني</button>
+          <button type="button" class="opt-item" onclick="chooseOption(14, 3)">د) الرسائل النصية المباشرة</button>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('mcq-14', this)">👁️ إظهار الإجابة</button>
+          <span class="feedback-pill" id="fb-14"></span>
+        </div>
+        <div id="mcq-14" class="answer-box mcq-answer"><span class="mcq-answer-lead">✔ الإجابة الصحيحة:</span> ج) الموقع الإلكتروني</div>
+      </article>
+    </div>
+
+    <!-- MCQ 15 -->
+    <div class="q-card-wrap">
+      <article class="q-card" data-mcq="15" data-answer="2">
+        <div class="q-meta">
+          <span class="q-num">سؤال 15 / 30</span>
+          <span class="q-tag">اختيار الوسيلة</span>
+        </div>
+        <div class="q-text">15. أي من الخيارات التالية يمثل الغرض الأنسب لاستخدام وسائل التواصل الاجتماعي؟</div>
+        <div class="options-grid">
+          <button type="button" class="opt-item" onclick="chooseOption(15, 0)">أ) تقديم معلومات تفصيلية ومنظمة في صفحات وأقسام متعددة</button>
+          <button type="button" class="opt-item" onclick="chooseOption(15, 1)">ب) إتاحة معلومات مطبوعة ورقية دون اتصال</button>
+          <button type="button" class="opt-item" onclick="chooseOption(15, 2)">ج) الانتشار عن طريق التناقل الشفهي ونشر المعلومات بسرعة ومشاركتها</button>
+          <button type="button" class="opt-item" onclick="chooseOption(15, 3)">د) إيصال معلومات فردية ومباشرة لشخص محدد فقط</button>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('mcq-15', this)">👁️ إظهار الإجابة</button>
+          <span class="feedback-pill" id="fb-15"></span>
+        </div>
+        <div id="mcq-15" class="answer-box mcq-answer"><span class="mcq-answer-lead">✔ الإجابة الصحيحة:</span> ج) الانتشار عن طريق التناقل الشفهي ونشر المعلومات بسرعة ومشاركتها</div>
+      </article>
+    </div>
+
+    <!-- MCQ 16 -->
+    <div class="q-card-wrap">
+      <article class="q-card" data-mcq="16" data-answer="1">
+        <div class="q-meta">
+          <span class="q-num">سؤال 16 / 30</span>
+          <span class="q-tag">اختيار الوسيلة</span>
+        </div>
+        <div class="q-text">16. الغرض الأساسي من استخدام إعلانات التلفزيون (أو إعلانات الفيديو على وسائل التواصل الاجتماعي) هو:</div>
+        <div class="options-grid">
+          <button type="button" class="opt-item" onclick="chooseOption(16, 0)">أ) تقديم تفاصيل دقيقة وموسعة في صفحات متعددة</button>
+          <button type="button" class="opt-item" onclick="chooseOption(16, 1)">ب) إعلام عدد كبير من الناس في آنٍ واحد بانتشار واسع</button>
+          <button type="button" class="opt-item" onclick="chooseOption(16, 2)">ج) إرسال رسالة سرية لشخص واحد فقط</button>
+          <button type="button" class="opt-item" onclick="chooseOption(16, 3)">د) قراءة مقالات طويلة مطبوعة دون إنترنت</button>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('mcq-16', this)">👁️ إظهار الإجابة</button>
+          <span class="feedback-pill" id="fb-16"></span>
+        </div>
+        <div id="mcq-16" class="answer-box mcq-answer"><span class="mcq-answer-lead">✔ الإجابة الصحيحة:</span> ب) إعلام عدد كبير من الناس في آنٍ واحد بانتشار واسع</div>
+      </article>
+    </div>
+
+    <!-- MCQ 17 -->
+    <div class="q-card-wrap">
+      <article class="q-card" data-mcq="17" data-answer="2">
+        <div class="q-meta">
+          <span class="q-num">سؤال 17 / 30</span>
+          <span class="q-tag">التواصل المباشر</span>
+        </div>
+        <div class="q-text">17. ما هي الوسيلة الأنسب المذكورة للغرض المتمثل في إيصال معلومات حملة ترويجية مباشرة ومخصصة لأشخاص محددين (أو العملاء الحاليين)؟</div>
+        <div class="options-grid">
+          <button type="button" class="opt-item" onclick="chooseOption(17, 0)">أ) التلفزيون</button>
+          <button type="button" class="opt-item" onclick="chooseOption(17, 1)">ب) الموقع الإلكتروني العام</button>
+          <button type="button" class="opt-item" onclick="chooseOption(17, 2)">ج) البريد الإلكتروني أو الرسائل المباشرة</button>
+          <button type="button" class="opt-item" onclick="chooseOption(17, 3)">د) الراديو</button>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('mcq-17', this)">👁️ إظهار الإجابة</button>
+          <span class="feedback-pill" id="fb-17"></span>
+        </div>
+        <div id="mcq-17" class="answer-box mcq-answer"><span class="mcq-answer-lead">✔ الإجابة الصحيحة:</span> ج) البريد الإلكتروني أو الرسائل المباشرة</div>
+      </article>
+    </div>
+
+    <!-- MCQ 18 -->
+    <div class="q-card-wrap">
+      <article class="q-card" data-mcq="18" data-answer="0">
+        <div class="q-meta">
+          <span class="q-num">سؤال 18 / 30</span>
+          <span class="q-tag">استراتيجية الاختيار</span>
+        </div>
+        <div class="q-text">18. عند اختيار الوسيلة الإعلامية المناسبة لنقل المعلومات، على ماذا يعتمد الاختيار بشكل أساسي؟</div>
+        <div class="options-grid">
+          <button type="button" class="opt-item" onclick="chooseOption(18, 0)">أ) الغرض والجمهور المستهدف والموارد المتاحة</button>
+          <button type="button" class="opt-item" onclick="chooseOption(18, 1)">ب) تفضيل الوسائل الورقية حصراً في جميع الأحوال</button>
+          <button type="button" class="opt-item" onclick="chooseOption(18, 2)">ج) تجنب استخدام الإنترنت تماماً</button>
+          <button type="button" class="opt-item" onclick="chooseOption(18, 3)">د) الاكتفاء بوسيلة واحدة لجميع أنواع الجماهير</button>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('mcq-18', this)">👁️ إظهار الإجابة</button>
+          <span class="feedback-pill" id="fb-18"></span>
+        </div>
+        <div id="mcq-18" class="answer-box mcq-answer"><span class="mcq-answer-lead">✔ الإجابة الصحيحة:</span> أ) الغرض والجمهور المستهدف والموارد المتاحة</div>
+      </article>
+    </div>
+
+    <!-- MCQ 19 -->
+    <div class="q-card-wrap">
+      <article class="q-card" data-mcq="19" data-answer="1">
+        <div class="q-meta">
+          <span class="q-num">سؤال 19 / 30</span>
+          <span class="q-tag">الفكرة الرئيسة</span>
+        </div>
+        <div class="q-text">19. أي العبارات التالية تُعد تعبيراً دقيقاً عن الفكرة الرئيسة لاختيار الوسائط في الدرس؟</div>
+        <div class="options-grid">
+          <button type="button" class="opt-item" onclick="chooseOption(19, 0)">أ) توجد وسيلة واحدة مثالية ومطلوبة لكل الأغراض بشكل دائم</button>
+          <button type="button" class="opt-item" onclick="chooseOption(19, 1)">ب) لا توجد وسيلة واحدة هي الأفضل لكل شيء، ويجب الاختيار بناءً على الغرض والجمهور مع الجمع بين الوسائط</button>
+          <button type="button" class="opt-item" onclick="chooseOption(19, 2)">ج) يجب دائماً استخدام التلفزيون وحده لتجنب تكلفة الإنترنت</button>
+          <button type="button" class="opt-item" onclick="chooseOption(19, 3)">د) وسائل التواصل الاجتماعي تغني عن أي موقع إلكتروني أو وسيلة أخرى نهائياً</button>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('mcq-19', this)">👁️ إظهار الإجابة</button>
+          <span class="feedback-pill" id="fb-19"></span>
+        </div>
+        <div id="mcq-19" class="answer-box mcq-answer"><span class="mcq-answer-lead">✔ الإجابة الصحيحة:</span> ب) لا توجد وسيلة واحدة هي الأفضل لكل شيء، ويجب الاختيار بناءً على الغرض والجمهور مع الجمع بين الوسائط</div>
+      </article>
+    </div>
+
+    <!-- MCQ 20 -->
+    <div class="q-card-wrap">
+      <article class="q-card" data-mcq="20" data-answer="1">
+        <div class="q-meta">
+          <span class="q-num">سؤال 20 / 30</span>
+          <span class="q-tag">المواقع والتطبيقات</span>
+        </div>
+        <div class="q-text">20. أي من العبارات التالية يصف إمكانية استخدام الموقع الإلكتروني أو تطبيق الويب من جهاز المستخدم بشكل صحيح؟</div>
+        <div class="options-grid">
+          <button type="button" class="opt-item" onclick="chooseOption(20, 0)">أ) لا يعمل نهائياً إلا عبر أجهزة التلفاز</button>
+          <button type="button" class="opt-item" onclick="chooseOption(20, 1)">ب) يمكن استخدامه من المتصفح، وقد تسمح بعض تطبيقات الويب أيضاً بالتثبيت</button>
+          <button type="button" class="opt-item" onclick="chooseOption(20, 2)">ج) لا يمكن عرضه على الهواتف الذكية</button>
+          <button type="button" class="opt-item" onclick="chooseOption(20, 3)">د) يُطبع يومياً ولا يتحدث إلكترونياً</button>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('mcq-20', this)">👁️ إظهار الإجابة</button>
+          <span class="feedback-pill" id="fb-20"></span>
+        </div>
+        <div id="mcq-20" class="answer-box mcq-answer"><span class="mcq-answer-lead">✔ الإجابة الصحيحة:</span> ب) يمكن استخدامه من المتصفح، وقد تسمح بعض تطبيقات الويب أيضاً بالتثبيت</div>
+      </article>
+    </div>
+
+    <!-- MCQ 21 -->
+    <div class="q-card-wrap">
+      <article class="q-card" data-mcq="21" data-answer="1">
+        <div class="q-meta">
+          <span class="q-num">سؤال 21 / 30</span>
+          <span class="q-tag">العمل دون اتصال</span>
+        </div>
+        <div class="q-text">21. كيف يمكن التخفيف من قيد اعتماد المواقع الإلكترونية على اتصال الشبكة في بعض الحالات؟</div>
+        <div class="options-grid">
+          <button type="button" class="opt-item" onclick="chooseOption(21, 0)">أ) إغلاق الموقع أمام الزوار تماماً</button>
+          <button type="button" class="opt-item" onclick="chooseOption(21, 1)">ب) تصميم بعض المواقع أو تطبيقات الويب لتوفير محتوى أو وظائف محدودة دون اتصال</button>
+          <button type="button" class="opt-item" onclick="chooseOption(21, 2)">ج) حذف جميع الصور والنصوص من الموقع</button>
+          <button type="button" class="opt-item" onclick="chooseOption(21, 3)">د) تحويل الموقع إلى بث إذاعي أحادي الاتجاه</button>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('mcq-21', this)">👁️ إظهار الإجابة</button>
+          <span class="feedback-pill" id="fb-21"></span>
+        </div>
+        <div id="mcq-21" class="answer-box mcq-answer"><span class="mcq-answer-lead">✔ الإجابة الصحيحة:</span> ب) تصميم بعض المواقع أو تطبيقات الويب لتوفير محتوى أو وظائف محدودة دون اتصال</div>
+      </article>
+    </div>
+
+    <!-- MCQ 22 -->
+    <div class="q-card-wrap">
+      <article class="q-card" data-mcq="22" data-answer="0">
+        <div class="q-meta">
+          <span class="q-num">سؤال 22 / 30</span>
+          <span class="q-tag">تكامل الوسائط</span>
+        </div>
+        <div class="q-text">22. في الحملات التسويقية التي تجمع بين إعلان تلفزيوني وموقع إلكتروني، ما الدور الأساسي الذي يؤديه الموقع الإلكتروني؟</div>
+        <div class="options-grid">
+          <button type="button" class="opt-item" onclick="chooseOption(22, 0)">أ) توفير العمق والتفاصيل الكاملة وإتاحة التفاعل عبر النماذج والتعليقات</button>
+          <button type="button" class="opt-item" onclick="chooseOption(22, 1)">ب) تقليص المعلومات ومنع المستخدم من السؤال</button>
+          <button type="button" class="opt-item" onclick="chooseOption(22, 2)">ج) استبدال الصور والفيديو بصوت فقط</button>
+          <button type="button" class="opt-item" onclick="chooseOption(22, 3)">د) إرسال صحف ورقية للمنازل</button>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('mcq-22', this)">👁️ إظهار الإجابة</button>
+          <span class="feedback-pill" id="fb-22"></span>
+        </div>
+        <div id="mcq-22" class="answer-box mcq-answer"><span class="mcq-answer-lead">✔ الإجابة الصحيحة:</span> أ) توفير العمق والتفاصيل الكاملة وإتاحة التفاعل عبر النماذج والتعليقات</div>
+      </article>
+    </div>
+
+    <!-- MCQ 23 -->
+    <div class="q-card-wrap">
+      <article class="q-card" data-mcq="23" data-answer="2">
+        <div class="q-meta">
+          <span class="q-num">سؤال 23 / 30</span>
+          <span class="q-tag">اختبار الفهم</span>
+        </div>
+        <div class="q-text">23. في فقرة الكتاب المدرسي: «وغالباً يحتاج المستخدم إلى ( ..... ) الموقع لرؤية محتواه، ما لم تستخدم الخدمة إشعارات أو قنوات أخرى»، الكلمة الصحيحة لملء الفراغ هي:</div>
+        <div class="options-grid">
+          <button type="button" class="opt-item" onclick="chooseOption(23, 0)">أ) طباعة</button>
+          <button type="button" class="opt-item" onclick="chooseOption(23, 1)">ب) حذف</button>
+          <button type="button" class="opt-item" onclick="chooseOption(23, 2)">ج) فتح</button>
+          <button type="button" class="opt-item" onclick="chooseOption(23, 3)">د) إطفاء</button>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('mcq-23', this)">👁️ إظهار الإجابة</button>
+          <span class="feedback-pill" id="fb-23"></span>
+        </div>
+        <div id="mcq-23" class="answer-box mcq-answer"><span class="mcq-answer-lead">✔ الإجابة الصحيحة:</span> ج) فتح</div>
+      </article>
+    </div>
+
+    <!-- MCQ 24 -->
+    <div class="q-card-wrap">
+      <article class="q-card" data-mcq="24" data-answer="1">
+        <div class="q-meta">
+          <span class="q-num">سؤال 24 / 30</span>
+          <span class="q-tag">تحليل الموقف</span>
+        </div>
+        <div class="q-text">24. أطلق متجر هاتفاً ذكياً جديداً ويريد عرض مواصفاته التفصيلية ودليل استخدامه للمهتمين في أي وقت، فإن أفضل وسيلة لهذا الهدف هي:</div>
+        <div class="options-grid">
+          <button type="button" class="opt-item" onclick="chooseOption(24, 0)">أ) إعلان إذاعي مدته عشر ثوانٍ</button>
+          <button type="button" class="opt-item" onclick="chooseOption(24, 1)">ب) الموقع الإلكتروني</button>
+          <button type="button" class="opt-item" onclick="chooseOption(24, 2)">ج) رسالة نصية قصيرة فقط</button>
+          <button type="button" class="opt-item" onclick="chooseOption(24, 3)">د) ملصق ورقي في شارع واحد</button>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('mcq-24', this)">👁️ إظهار الإجابة</button>
+          <span class="feedback-pill" id="fb-24"></span>
+        </div>
+        <div id="mcq-24" class="answer-box mcq-answer"><span class="mcq-answer-lead">✔ الإجابة الصحيحة:</span> ب) الموقع الإلكتروني</div>
+      </article>
+    </div>
+
+    <!-- MCQ 25 -->
+    <div class="q-card-wrap">
+      <article class="q-card" data-mcq="25" data-answer="3">
+        <div class="q-meta">
+          <span class="q-num">سؤال 25 / 30</span>
+          <span class="q-tag">فكر كمهندس</span>
+        </div>
+        <div class="q-text">25. عند التخطيط لحملة إعلامية لمكتبة عامة تستهدف عائلات لا تمتلك إنترنت منزلي، ما العيب الرئيسي لاستخدام الموقع الإلكتروني وحده؟</div>
+        <div class="options-grid">
+          <button type="button" class="opt-item" onclick="chooseOption(25, 0)">أ) الموقع لا يدعم عرض النصوص</button>
+          <button type="button" class="opt-item" onclick="chooseOption(25, 1)">ب) الموقع لا يمكن تحديثه أبداً</button>
+          <button type="button" class="opt-item" onclick="chooseOption(25, 2)">ج) الموقع ينقل الصوت فقط</button>
+          <button type="button" class="opt-item" onclick="chooseOption(25, 3)">د) لن تتمكن هذه العائلات من الوصول إليه لاحتياجه إلى اتصال بالشبكة</button>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('mcq-25', this)">👁️ إظهار الإجابة</button>
+          <span class="feedback-pill" id="fb-25"></span>
+        </div>
+        <div id="mcq-25" class="answer-box mcq-answer"><span class="mcq-answer-lead">✔ الإجابة الصحيحة:</span> د) لن تتمكن هذه العائلات من الوصول إليه لاحتياجه إلى اتصال بالشبكة</div>
+      </article>
+    </div>
+
+    <!-- MCQ 26 -->
+    <div class="q-card-wrap">
+      <article class="q-card" data-mcq="26" data-answer="0">
+        <div class="q-meta">
+          <span class="q-num">سؤال 26 / 30</span>
+          <span class="q-tag">مقارنة الوسائط</span>
+        </div>
+        <div class="q-text">26. مقارنةً بالتلفزيون الذي يتميز باتصال أحادي الاتجاه غالباً، كيف يتميز الموقع الإلكتروني؟</div>
+        <div class="options-grid">
+          <button type="button" class="opt-item" onclick="chooseOption(26, 0)">أ) يتيح التفاعل ثنائي الاتجاه عبر النماذج والتعليقات إلى جانب عرض وسائط متعددة</button>
+          <button type="button" class="opt-item" onclick="chooseOption(26, 1)">ب) يصل للمشاهدين دون أي حاجة لجهاز أو شبكة</button>
+          <button type="button" class="opt-item" onclick="chooseOption(26, 2)">ج) يقتصر على البث الصوتي فقط</button>
+          <button type="button" class="opt-item" onclick="chooseOption(26, 3)">د) يُطبع على ورق يومي</button>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('mcq-26', this)">👁️ إظهار الإجابة</button>
+          <span class="feedback-pill" id="fb-26"></span>
+        </div>
+        <div id="mcq-26" class="answer-box mcq-answer"><span class="mcq-answer-lead">✔ الإجابة الصحيحة:</span> أ) يتيح التفاعل ثنائي الاتجاه عبر النماذج والتعليقات إلى جانب عرض وسائط متعددة</div>
+      </article>
+    </div>
+
+    <!-- MCQ 27 -->
+    <div class="q-card-wrap">
+      <article class="q-card" data-mcq="27" data-answer="2">
+        <div class="q-meta">
+          <span class="q-num">سؤال 27 / 30</span>
+          <span class="q-tag">تطبيق عملي</span>
+        </div>
+        <div class="q-text">27. يريد مستشفى إبلاغ المرضى بمواعيد العمل الجديدة والسماح لهم بطرح الأسئلة. ما الوسيلة التي تتيح تفاعلاً ثنائي الاتجاه لاستقبال أسئلة المرضى؟</div>
+        <div class="options-grid">
+          <button type="button" class="opt-item" onclick="chooseOption(27, 0)">أ) البث الإذاعي الصوتي</button>
+          <button type="button" class="opt-item" onclick="chooseOption(27, 1)">ب) الصحيفة المطبوعة</button>
+          <button type="button" class="opt-item" onclick="chooseOption(27, 2)">ج) نموذج تواصل على الموقع الإلكتروني أو صفحات التواصل الاجتماعي</button>
+          <button type="button" class="opt-item" onclick="chooseOption(27, 3)">د) الإعلان التلفزيوني التقليدي</button>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('mcq-27', this)">👁️ إظهار الإجابة</button>
+          <span class="feedback-pill" id="fb-27"></span>
+        </div>
+        <div id="mcq-27" class="answer-box mcq-answer"><span class="mcq-answer-lead">✔ الإجابة الصحيحة:</span> ج) نموذج تواصل على الموقع الإلكتروني أو صفحات التواصل الاجتماعي</div>
+      </article>
+    </div>
+
+    <!-- MCQ 28 -->
+    <div class="q-card-wrap">
+      <article class="q-card" data-mcq="28" data-answer="1">
+        <div class="q-meta">
+          <span class="q-num">سؤال 28 / 30</span>
+          <span class="q-tag">الوسائط التقليدية</span>
+        </div>
+        <div class="q-text">28. أي من العبارات التالية يصف خصائص الوسائط بأنسب شكل وفق الكتاب المدرسي؟</div>
+        <div class="options-grid">
+          <button type="button" class="opt-item" onclick="chooseOption(28, 0)">أ) الراديو وسيلة تنقل المعلومات من خلال الفيديو والصوت</button>
+          <button type="button" class="opt-item" onclick="chooseOption(28, 1)">ب) وسائل التواصل الاجتماعي وسيلة تتيح للمستخدمين نشر المعلومات ومشاركتها</button>
+          <button type="button" class="opt-item" onclick="chooseOption(28, 2)">ج) التلفزيون وسيلة تتيح التفاعل ثنائي الاتجاه مع المستخدمين في كل بث تقليدي</button>
+          <button type="button" class="opt-item" onclick="chooseOption(28, 3)">د) الصحيفة المطبوعة تتطلب اتصالاً دائماً بالإنترنت لقراءتها</button>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('mcq-28', this)">👁️ إظهار الإجابة</button>
+          <span class="feedback-pill" id="fb-28"></span>
+        </div>
+        <div id="mcq-28" class="answer-box mcq-answer"><span class="mcq-answer-lead">✔ الإجابة الصحيحة:</span> ب) وسائل التواصل الاجتماعي وسيلة تتيح للمستخدمين نشر المعلومات ومشاركتها</div>
+      </article>
+    </div>
+
+    <!-- MCQ 29 -->
+    <div class="q-card-wrap">
+      <article class="q-card" data-mcq="29" data-answer="0">
+        <div class="q-meta">
+          <span class="q-num">سؤال 29 / 30</span>
+          <span class="q-tag">توقف وفكر</span>
+        </div>
+        <div class="q-text">29. قبل اختيار الوسيلة الإعلامية لأي موقف، ما الأسئلة الأربعة التي يجب طرحها حول الهدف وفق نشاط «توقف وفكر»؟</div>
+        <div class="options-grid">
+          <button type="button" class="opt-item" onclick="chooseOption(29, 0)">أ) هل الهدف هو الانتشار الواسع، أم التفاصيل الكاملة، أم النشر، أم رسالة مباشرة؟</button>
+          <button type="button" class="opt-item" onclick="chooseOption(29, 1)">ب) ما نوع الطابعة، وسرعة المروحة، ولون الشاشة، وحجم البطارية؟</button>
+          <button type="button" class="opt-item" onclick="chooseOption(29, 2)">ج) هل نستخدم لغة برمجة واحدة أم قاعدتي بيانات فقط؟</button>
+          <button type="button" class="opt-item" onclick="chooseOption(29, 3)">د) كم عدد الصحف المطبوعة في العالم يومياً؟</button>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('mcq-29', this)">👁️ إظهار الإجابة</button>
+          <span class="feedback-pill" id="fb-29"></span>
+        </div>
+        <div id="mcq-29" class="answer-box mcq-answer"><span class="mcq-answer-lead">✔ الإجابة الصحيحة:</span> أ) هل الهدف هو الانتشار الواسع، أم التفاصيل الكاملة، أم النشر، أم رسالة مباشرة؟</div>
+      </article>
+    </div>
+
+    <!-- MCQ 30 -->
+    <div class="q-card-wrap">
+      <article class="q-card" data-mcq="30" data-answer="2">
+        <div class="q-meta">
+          <span class="q-num">سؤال 30 / 30</span>
+          <span class="q-tag">استخلاص القاعدة</span>
+        </div>
+        <div class="q-text">30. لماذا تحتاج المؤسسات غالباً إلى الجمع بين التلفزيون أو وسائل التواصل الاجتماعي وبين الموقع الإلكتروني والبريد الإلكتروني في خطة واحدة؟</div>
+        <div class="options-grid">
+          <button type="button" class="opt-item" onclick="chooseOption(30, 0)">أ) لأن جميع الوسائط تؤدي الوظيفة نفسها تماماً دون اختلاف</button>
+          <button type="button" class="opt-item" onclick="chooseOption(30, 1)">ب) لتكرار نفس المحتوى المحدود دون إضافة أي تفاعل</button>
+          <button type="button" class="opt-item" onclick="chooseOption(30, 2)">ج) لكي تقوم كل وسيلة بما تُجيده من انتشار واسع أو عمق تفصيلي أو تواصل فردي مباشر</button>
+          <button type="button" class="opt-item" onclick="chooseOption(30, 3)">د) لأن المواقع الإلكترونية لا تستطيع عرض النصوص والصور</button>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('mcq-30', this)">👁️ إظهار الإجابة</button>
+          <span class="feedback-pill" id="fb-30"></span>
+        </div>
+        <div id="mcq-30" class="answer-box mcq-answer"><span class="mcq-answer-lead">✔ الإجابة الصحيحة:</span> ج) لكي تقوم كل وسيلة بما تُجيده من انتشار واسع أو عمق تفصيلي أو تواصل فردي مباشر</div>
+      </article>
+    </div>
+
+    <!-- ========== SECTION 2: ESSAY ========== -->
+    <div id="sec-essay" class="section-title">
+      <h2>✍️ ثانياً: الأسئلة المقالية والتحليلية والتطبيقية</h2>
+      <span class="count-badge">20 سؤالاً</span>
+    </div>
+
+    <!-- Essay 1 -->
+    <div class="q-card-wrap">
+      <article class="q-card essay-card">
+        <div class="q-meta">
+          <span class="q-num">سؤال مقالي 01</span>
+          <span class="q-tag">أداءات صفية — التقييمات</span>
+        </div>
+        <div class="q-text">س1: قارن بين خصائص كل من التلفزيون والراديو من حيث نوع المعلومات المنقولة وطريقة الاتصال وظروف الاستقبال.</div>
+        <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('ess-1', this)">👁️ إظهار الإجابة النموذجية</button>
+        <div id="ess-1" class="answer-box essay-answer">
+          <strong>الإجابة النموذجية:</strong>
+          <ul>
+            <li><strong>التلفزيون:</strong> ينقل <strong>فيديو + صوت</strong> (صورة وصوت معاً)، ويكون الاتصال فيه عادةً <strong>أحادي الاتجاه</strong> (من المرسل إلى المتلقي)، ويتميز بقدرته على الوصول إلى جمهور كبير في وقت واحد.</li>
+            <li><strong>الراديو:</strong> يعتمد على نقل <strong>الصوت فقط</strong>، ويكون الاتصال فيه عادةً <strong>أحادي الاتجاه</strong>، ويتميز بإمكانية الاستماع إليه أثناء التنقل أو أثناء أداء مهام أخرى بحسب التغطية ووسيلة الاستقبال.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <!-- Essay 2 -->
+    <div class="q-card-wrap">
+      <article class="q-card essay-card">
+        <div class="q-meta">
+          <span class="q-num">سؤال مقالي 02</span>
+          <span class="q-tag">تقييمات أسبوعية — نموذج A</span>
+        </div>
+        <div class="q-text">س2: قارن بالتفصيل بين خصائص التلفزيون والصحيفة من حيث نوع المعلومات المنقولة وطريقة الاتصال والاعتماد على شبكة الإنترنت والوجود المادي.</div>
+        <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('ess-2', this)">👁️ إظهار الإجابة النموذجية</button>
+        <div id="ess-2" class="answer-box essay-answer">
+          <strong>الإجابة النموذجية:</strong>
+          <ul>
+            <li><strong>نوع المعلومات المنقولة:</strong> التلفزيون ينقل الفيديو والصوت، بينما الصحيفة تنقل النصوص والصور المطبوعة.</li>
+            <li><strong>طريقة الاتصال:</strong> كلاهما يتبع في الغالب الاتصال <strong>أحادي الاتجاه</strong> (من المرسل إلى المستقبل).</li>
+            <li><strong>الوجود المادي والإنترنت:</strong> الصحيفة تبقى موجودة مادياً على الورق ويمكن قراءتها في أي وقت دون اتصال بالإنترنت، أما التلفزيون فيعتمد على البث المباشر وقت العرض ولا يترك نسخة ورقية مادية، كما لا يشترط التلفزيون التقليدي اتصالاً بالإنترنت لاستقبال البث.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <!-- Essay 3 -->
+    <div class="q-card-wrap">
+      <article class="q-card essay-card">
+        <div class="q-meta">
+          <span class="q-num">سؤال مقالي 03</span>
+          <span class="q-tag">أداءات صفية — التقييمات</span>
+        </div>
+        <div class="q-text">س3: كيف تختلف الصحيفة المطبوعة عن الموقع الإلكتروني من حيث طبيعة الوسائط المتاحة وإمكانية الاتصال والتحديث؟</div>
+        <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('ess-3', this)">👁️ إظهار الإجابة النموذجية</button>
+        <div id="ess-3" class="answer-box essay-answer">
+          <strong>الإجابة النموذجية:</strong>
+          <ul>
+            <li><strong>الوسائط المتاحة:</strong> الصحيفة تقتصر على النصوص والصور المطبوعة، بينما يجمع الموقع الإلكتروني بين النصوص والصور والفيديو والصوت معاً.</li>
+            <li><strong>إمكانية الاتصال والتفاعل:</strong> الصحيفة أحادية الاتجاه ولا تحتاج إلى إنترنت، بينما الموقع الإلكتروني يحتاج غالباً إلى شبكة الإنترنت وهو أحادي الاتجاه أساساً لكنه يدعم التفاعل <strong>ثنائي الاتجاه</strong> عبر النماذج والتعليقات.</li>
+            <li><strong>التحديث:</strong> لا يمكن تعديل الصحيفة بعد طباعتها، في حين يمكن تحديث معلومات الموقع الإلكتروني في أي وقت.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <!-- Essay 4 -->
+    <div class="q-card-wrap">
+      <article class="q-card essay-card">
+        <div class="q-meta">
+          <span class="q-num">سؤال مقالي 04</span>
+          <span class="q-tag">تقييمات أسبوعية — نموذج A</span>
+        </div>
+        <div class="q-text">س4: اشرح نقاط القوة الخمس الرئيسية للمواقع الإلكترونية مقارنة بوسائل الإعلام التقليدية.</div>
+        <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('ess-4', this)">👁️ إظهار الإجابة النموذجية</button>
+        <div id="ess-4" class="answer-box essay-answer">
+          <strong>الإجابة النموذجية:</strong>
+          <ul>
+            <li><strong>1. تنوع الوسائط:</strong> يمكن الجمع بين معلومات متنوعة مثل النص والصور والفيديو والصوت وعرضها معاً.</li>
+            <li><strong>2. القابلية للتحديث:</strong> يمكن تحديث المعلومات في أي وقت بسهولة.</li>
+            <li><strong>3. الوصول العالمي:</strong> يمكن الوصول إليه من أي مكان يتوفر فيه اتصال مناسب بالشبكة.</li>
+            <li><strong>4. التفاعل ثنائي الاتجاه:</strong> يتيح تفاعل المستخدمين واستجابتهم من خلال النماذج والتعليقات وغيرها.</li>
+            <li><strong>5. سهولة التشغيل:</strong> يمكن استخدامه من المتصفح مباشرة، وقد تسمح بعض تطبيقات الويب أيضاً بالتثبيت على الجهاز.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <!-- Essay 5 -->
+    <div class="q-card-wrap">
+      <article class="q-card essay-card">
+        <div class="q-meta">
+          <span class="q-num">سؤال مقالي 05</span>
+          <span class="q-tag">تقييمات أسبوعية — نموذج A</span>
+        </div>
+        <div class="q-text">س5: ناقش القيود الثلاثة للمواقع الإلكترونية موضحاً تأثير كل قيد على تجربة المستخدم.</div>
+        <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('ess-5', this)">👁️ إظهار الإجابة النموذجية</button>
+        <div id="ess-5" class="answer-box essay-answer">
+          <strong>الإجابة النموذجية:</strong>
+          <ul>
+            <li><strong>1. الاعتماد على الشبكة:</strong> تحتاج معظم وظائف المواقع إلى اتصال بالإنترنت، مما يحرم المستخدمين غير المتصلين من الوصول إلا إذا وفر التطبيق وظائف محدودة دون اتصال.</li>
+            <li><strong>2. الحاجة إلى المبادرة بفتح الموقع:</strong> غالباً يحتاج المستخدم إلى البحث عن الموقع وفتحه بنفسه لرؤية محتواه، ما لم تستخدم الخدمة إشعارات أو قنوات تنبيه أخرى، مما قد يقلل سرعة وصول التحديثات إليه.</li>
+            <li><strong>3. تفاوت الأداء:</strong> تختلف سرعة العرض والتحميل حسب إمكانات جهاز المستخدم وبيئة الشبكة، مما قد يسبب بطئاً في التصفح على الأجهزة الضعيفة أو الشبكات البطيئة.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <!-- Essay 6 -->
+    <div class="q-card-wrap">
+      <article class="q-card essay-card">
+        <div class="q-meta">
+          <span class="q-num">سؤال مقالي 06</span>
+          <span class="q-tag">تقييمات أسبوعية — نموذج C</span>
+        </div>
+        <div class="q-text">س6: وضح المقصود بمصطلحي «الاتصال أحادي الاتجاه» و«الاتصال ثنائي الاتجاه» مع أمثلة لكل منهما.</div>
+        <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('ess-6', this)">👁️ إظهار الإجابة النموذجية</button>
+        <div id="ess-6" class="answer-box essay-answer">
+          <strong>الإجابة النموذجية:</strong>
+          <ul>
+            <li><strong>الاتصال أحادي الاتجاه:</strong> هو اتصال يتدفق في مسار واحد من الُمرِسل إلى الُمستقِبل فقط دون أن يتيح للمتلقي الرد أو المشاركة الفورية عبر الوسيلة نفسها. <strong>أمثلة:</strong> التلفزيون، الراديو، الصحيفة المطبوعة.</li>
+            <li><strong>الاتصال ثنائي الاتجاه:</strong> هو اتصال يتيح للمستخدمين الاستجابة وإبداء الرأي والمشاركة والتفاعل مع المرسل. <strong>أمثلة:</strong> النماذج والتعليقات في المواقع الإلكترونية، والنشر والمشاركة والتعليق في وسائل التواصل الاجتماعي.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <!-- Essay 7 -->
+    <div class="q-card-wrap">
+      <article class="q-card essay-card">
+        <div class="q-meta">
+          <span class="q-num">سؤال مقالي 07</span>
+          <span class="q-tag">أداءات منزلية وتقييمات — نموذج B</span>
+        </div>
+        <div class="q-text">س7: اشرح كيف يمكن للموقع الإلكتروني الجمع بين معلومات متنوعة ودعم التفاعل ثنائي الاتجاه، موضحاً الأدوات المستخدمة في ذلك.</div>
+        <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('ess-7', this)">👁️ إظهار الإجابة النموذجية</button>
+        <div id="ess-7" class="answer-box essay-answer">
+          <strong>الإجابة النموذجية:</strong>
+          يجمع الموقع الإلكتروني بين النصوص التفصيلية والصور التوضيحية ومقاطع الفيديو والصوت منظمةً في صفحات وأقسام واضحة. ورغم أن الموقع أحادي الاتجاه أساساً في عرض المعلومات، فإنه يدعم التفاعل <strong>ثنائي الاتجاه</strong> من خلال أدوات مثل: <strong>نماذج التواصل والتسجيل، وخانات التعليقات، واستطلاعات الرأي، وأزرار إرسال الاستفسارات</strong> التي تتيح للزائر الرد والمشاركة.
+        </div>
+      </article>
+    </div>
+
+    <!-- Essay 8 -->
+    <div class="q-card-wrap">
+      <article class="q-card essay-card">
+        <div class="q-meta">
+          <span class="q-num">سؤال مقالي 08</span>
+          <span class="q-tag">تقييمات أسبوعية — نموذج B</span>
+        </div>
+        <div class="q-text">س8: اشرح خصائص الراديو موضحاً مميزاته في الاستماع أثناء التنقل وقيود اتصاله أحادية الاتجاه.</div>
+        <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('ess-8', this)">👁️ إظهار الإجابة النموذجية</button>
+        <div id="ess-8" class="answer-box essay-answer">
+          <strong>الإجابة النموذجية:</strong>
+          <ul>
+            <li><strong>المميزات:</strong> يعتمد الراديو على الصوت فقط، مما يسمح للمستمع بمتابعته بسهولة أثناء التنقل بالسيارة أو أثناء أداء مهام يومية أخرى دون الحاجة لتفرغ البصر، وذلك بحسب التغطية ووسيلة الاستقبال.</li>
+            <li><strong>القيود:</strong> لا ينقل صوراً أو فيديو أو نصوصاً مقروءة، كما أن اتصاله يكون عادةً <strong>أحادي الاتجاه</strong> من المذيع إلى المستمع، مما يحدّ من التفاعل المباشر وحفظ التفاصيل الطويلة.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <!-- Essay 9 -->
+    <div class="q-card-wrap">
+      <article class="q-card essay-card">
+        <div class="q-meta">
+          <span class="q-num">سؤال مقالي 09</span>
+          <span class="q-tag">أداءات صفية — التقييمات</span>
+        </div>
+        <div class="q-text">س9: اذكر وسيلة إعلامية مناسبة لتحقيق انتشار واسع وسريع للمعلومات عبر مشاركة الجمهور، مع بيان سبب اختيارها.</div>
+        <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('ess-9', this)">👁️ إظهار الإجابة النموذجية</button>
+        <div id="ess-9" class="answer-box essay-answer">
+          <strong>الإجابة النموذجية:</strong>
+          <ul>
+            <li><strong>الوسيلة المناسبة:</strong> وسائل التواصل الاجتماعي.</li>
+            <li><strong>السبب:</strong> لأنها تدعم النص والصور والفيديو والصوت، وتتيح للمستخدمين أنفسهم النشر وإعادة المشاركة والتعليق والتفاعل، مما يحقق انتشاراً سريعاً عن طريق <strong>التناقل الشفهي الرقمي</strong> <bdi dir="ltr">(Word-of-mouth)</bdi> وتوسيع دائرة الوصول في وقت قياسي.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <!-- Essay 10 -->
+    <div class="q-card-wrap">
+      <article class="q-card essay-card">
+        <div class="q-meta">
+          <span class="q-num">سؤال مقالي 10</span>
+          <span class="q-tag">تقييمات أسبوعية — نموذج B</span>
+        </div>
+        <div class="q-text">س10: اذكر الغرض الأنسب لكل من الوسائط الآتية: (التلفزيون، الموقع الإلكتروني، البريد الإلكتروني، وسائل التواصل الاجتماعي).</div>
+        <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('ess-10', this)">👁️ إظهار الإجابة النموذجية</button>
+        <div id="ess-10" class="answer-box essay-answer">
+          <strong>الإجابة النموذجية:</strong>
+          <ul>
+            <li><strong>التلفزيون:</strong> إعلام عدد كبير من الناس في آنٍ واحد بالصورة والصوت (الانتشار الواسع).</li>
+            <li><strong>الموقع الإلكتروني:</strong> إتاحة كمية كبيرة من المعلومات وتفاصيلها منظمة في صفحات وأقسام للاطلاع عليها في أي وقت (العمق والتفصيل).</li>
+            <li><strong>البريد الإلكتروني:</strong> إرسال رسائل أو حملات ترويجية مباشرة ومخصصة لأشخاص محددين أو العملاء الحاليين.</li>
+            <li><strong>وسائل التواصل الاجتماعي:</strong> نشر المعلومات بسرعة وتشجيع المستخدمين على المشاركة والتفاعل والتناقل الشفهي.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <!-- Essay 11 -->
+    <div class="q-card-wrap">
+      <article class="q-card essay-card">
+        <div class="q-meta">
+          <span class="q-num">سؤال مقالي 11</span>
+          <span class="q-tag">سؤال على نمط الامتحان — الكتاب المدرسي</span>
+        </div>
+        <div class="q-text">س11: اشرح لماذا قد تستخدم مؤسسة ما موقعاً إلكترونياً وتلفزيوناً ووسائل تواصل اجتماعي معاً بدلاً من وسيلة واحدة فقط، للترويج لخدمة جديدة.</div>
+        <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('ess-11', this)">👁️ إظهار الإجابة النموذجية</button>
+        <div id="ess-11" class="answer-box essay-answer">
+          <strong>الإجابة النموذجية (تركز على: الانتشار، العمق، والتناقل الشفهي):</strong>
+          <ul>
+            <li><strong>الانتشار الواسع (التلفزيون):</strong> يصل الإعلان التلفزيوني بالفيديو والصوت إلى جمهور عريض في لحظة واحدة لتعريفهم بالخدمة الجديدة وتوجيههم للموقع.</li>
+            <li><strong>التناقل الشفهي والسرعة (وسائل التواصل الاجتماعي):</strong> تشجع المستخدمين على التفاعل ومشاركة الخبر بسرعة مع أصدقائهم، مما يضاعف الانتشار بتكلفة مرنة.</li>
+            <li><strong>العمق والتفاصيل (الموقع الإلكتروني):</strong> يوفر للمهتمين صفحات منظمة تحوي الشروط والأسعار وطريقة الاشتراك ونماذج التسجيل في أي وقت، وبذلك تؤدي كل وسيلة الدور الذي تُجيده.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <!-- Essay 12 -->
+    <div class="q-card-wrap">
+      <article class="q-card essay-card">
+        <div class="q-meta">
+          <span class="q-num">سؤال مقالي 12</span>
+          <span class="q-tag">تقييمات أسبوعية — نموذج C</span>
+        </div>
+        <div class="q-text">س12: اشرح كيف يمكن اختيار الوسيلة الإعلامية المناسبة بناءً على تحليل الجمهور والغرض والرسالة والموارد المتاحة.</div>
+        <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('ess-12', this)">👁️ إظهار الإجابة النموذجية</button>
+        <div id="ess-12" class="answer-box essay-answer">
+          <strong>الإجابة النموذجية:</strong>
+          يبدأ الاختيار بتحديد <strong>الغرض</strong> (هل نريد انتشاراً سريعاً أم تفاصيل موسعة أم استهدافاً فردياً؟)، ثم دراسة <strong>الجمهور المستهدف</strong> (هل يتوفر لديهم إنترنت منزلي وهواتف ذكية أم يعتمدون على الراديو والملصقات؟)، ثم طبيعة <strong>الرسالة</strong> (هل تتطلب فيديو وصوتاً أم نصاً مرجعياً؟)، وأخيراً <strong>الموارد والميزانية</strong> المتاحة (إذ قد تستبعد الميزانية المحدودة إعلانات التلفزيون لصالح وسائل التواصل والموقع).
+        </div>
+      </article>
+    </div>
+
+    <!-- Essay 13 -->
+    <div class="q-card-wrap">
+      <article class="q-card essay-card">
+        <div class="q-meta">
+          <span class="q-num">سؤال مقالي 13</span>
+          <span class="q-tag">توقف وفكر — الكتاب المدرسي</span>
+        </div>
+        <div class="q-text">س13: أي وسيلة قد تختارها للوصول إلى أكبر عدد من الناس في آنٍ واحد — وأيها تختار لتتيح لهم الاستجابة إليك والتفاعل معك؟</div>
+        <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('ess-13', this)">👁️ إظهار الإجابة النموذجية</button>
+        <div id="ess-13" class="answer-box essay-answer">
+          <strong>الإجابة النموذجية:</strong>
+          <ul>
+            <li><strong>للوصول إلى أكبر عدد من الناس في آنٍ واحد:</strong> أختار <strong>التلفزيون</strong> (لأنه يبث بالفيديو والصوت لجمهور ضخم في وقت واحد)، أو إعلانات <strong>وسائل التواصل الاجتماعي</strong> للوصول الرقمي السريع.</li>
+            <li><strong>لإتاحة الاستجابة والتفاعل:</strong> أختار <strong>الموقع الإلكتروني</strong> (من خلال نماذج التواصل والتعليقات) أو <strong>وسائل التواصل الاجتماعي</strong> لأنها تدعم الاتصال ثنائي الاتجاه.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <!-- Essay 14 -->
+    <div class="q-card-wrap">
+      <article class="q-card essay-card">
+        <div class="q-meta">
+          <span class="q-num">سؤال مقالي 14</span>
+          <span class="q-tag">فكر كمهندس — الكتاب المدرسي</span>
+        </div>
+        <div class="q-text">س14: تريد مكتبة عامة الإعلان عن برنامج قراءة مجاني جديد. دوّن فائدة واحدة وعيباً واحداً لاستخدام موقع إلكتروني كقناة رئيسية لكل من: (أ) عائلة بلا إنترنت منزلي، (ب) طالب، (ج) أمين المكتبة.</div>
+        <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('ess-14', this)">👁️ إظهار الإجابة النموذجية</button>
+        <div id="ess-14" class="answer-box essay-answer">
+          <strong>الإجابة النموذجية:</strong>
+          <ul>
+            <li><strong>عائلة بلا إنترنت منزلي:</strong> <em>الفائدة:</em> وجود مرجع دائم ومحدّث عند توفر اتصال عام؛ <em>العيب:</em> صعوبة الوصول إلى المعلومات في المنزل لاحتياج الموقع للإنترنت.</li>
+            <li><strong>طالب:</strong> <em>الفائدة:</em> سهولة استعراض مواعيد البرنامج والتسجيل عبر نموذج إلكتروني في أي وقت؛ <em>العيب:</em> قد لا يزور الطالب الموقع تلقائياً ما لم تصله إشعارات أو تذكير عبر قنوات أخرى.</li>
+            <li><strong>أمين المكتبة:</strong> <em>الفائدة:</em> إمكانية تحديث التفاصيل والمواعيد في أي وقت وجمع استفسارات المسجلين في مكان واحد؛ <em>العيب:</em> قد يفوت الإعلان شريحة من رواد المكتبة غير المتصلين بالشبكة إذا اعتمد على الموقع وحده.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <!-- Essay 15 -->
+    <div class="q-card-wrap">
+      <article class="q-card essay-card">
+        <div class="q-meta">
+          <span class="q-num">سؤال مقالي 15</span>
+          <span class="q-tag">أداءات منزلية وتقييمات — نموذج B</span>
+        </div>
+        <div class="q-text">س15: اذكر التحديات والقيود المحتملة لاستخدام موقع إلكتروني كقناة رئيسية لمؤسسة خدمية تخاطب عائلات قد لا تملك اتصالاً منزلياً بالإنترنت، وما البدائل الإعلامية المتاحة؟</div>
+        <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('ess-15', this)">👁️ إظهار الإجابة النموذجية</button>
+        <div id="ess-15" class="answer-box essay-answer">
+          <strong>الإجابة النموذجية:</strong>
+          <ul>
+            <li><strong>التحديات:</strong> (1) العجز عن فتح الموقع لغياب اتصال الشبكة المنزلي (فجوة النفاذ الرقمي)، (2) عدم معرفة العائلات بوجود تحديثات جديدة لأن الموقع يتطلب فتحه والبحث عنه، (3) بطء التحميل على الأجهزة المحدودة.</li>
+            <li><strong>البدائل المتاحة:</strong> الجمع بين الموقع وبين قنوات غير معتمدة على الإنترنت المنزلي مثل <strong>الملصقات المطبوعة، الصحف المحلية، الراديو المحلي، أو التلفزيون</strong> لضمان وصول الرسالة للجميع.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <!-- Essay 16 -->
+    <div class="q-card-wrap">
+      <article class="q-card essay-card">
+        <div class="q-meta">
+          <span class="q-num">سؤال مقالي 16</span>
+          <span class="q-tag">طبّق ما تعلمته — الكتاب المدرسي</span>
+        </div>
+        <div class="q-text">س16: مستشفى يريد إبلاغ المرضى بمواعيد العمل الجديدة والسماح لهم بطرح الأسئلة. اذكر وسيلة للوصول إلى عدد كبير من الناس بسرعة، ووسيلة أخرى تتيح تفاعلاً ثنائي الاتجاه، واذكر سبب مناسبة كل منهما.</div>
+        <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('ess-16', this)">👁️ إظهار الإجابة النموذجية</button>
+        <div id="ess-16" class="answer-box essay-answer">
+          <strong>الإجابة النموذجية:</strong>
+          <ul>
+            <li><strong>للوصول إلى عدد كبير بسرعة:</strong> <strong>التلفزيون</strong> أو <strong>وسائل التواصل الاجتماعي</strong> (مع الراديو كداعم محلي)؛ لأنها تصل لجمهور واسع في وقت واحد وتنشر الخبر بسرعة.</li>
+            <li><strong>لإتاحة تفاعل ثنائي الاتجاه:</strong> <strong>الموقع الإلكتروني للمستشفى</strong> (عبر نموذج تواصل أو صفحة أسئلة تفاعلية) أو <strong>التعليقات والرسائل المباشرة على وسائل التواصل</strong>؛ لأنها تسمح للمرضى بطرح أسئلتهم واستقبال الردود بوضوح.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <!-- Essay 17 -->
+    <div class="q-card-wrap">
+      <article class="q-card essay-card">
+        <div class="q-meta">
+          <span class="q-num">سؤال مقالي 17</span>
+          <span class="q-tag">فكر وتحدَّ نفسك — الكتاب المدرسي</span>
+        </div>
+        <div class="q-text">س17: خطط لمزيج الوسائط للإعلان عن فعالية مدرسية بميزانية محدودة تستبعد التلفزيون — ثم اذكر جمهوراً واحداً قد يفوته مزيجك، ولماذا.</div>
+        <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('ess-17', this)">👁️ إظهار الإجابة النموذجية</button>
+        <div id="ess-17" class="answer-box essay-answer">
+          <strong>الإجابة النموذجية:</strong>
+          <ul>
+            <li><strong>مزيج الوسائط المقترح:</strong> منشورات عبر <strong>وسائل التواصل الاجتماعي</strong> (للانتشار السريع والمشاركة بين الطلاب)، مرتبطة برابط <strong>موقع المدرسة الإلكتروني</strong> (لعرض جدول الفعالية التفصيلي ونموذج التسجيل)، مع <strong>ملصقات مطبوعة</strong> داخل المدرسة وإرسال <strong>رسائل بريد إلكتروني/رسائل مباشرة</strong> لأولياء الأمور.</li>
+            <li><strong>جمهور قد يفوته المزيج والسبب:</strong> سكان الحي من كبار السن أو الأسر التي لا تتابع حسابات المدرسة الإلكترونية ولا تملك اتصالاً بالإنترنت ولم تمر داخل مبنى المدرسة لمشاهدة الملصقات.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <!-- Essay 18 -->
+    <div class="q-card-wrap">
+      <article class="q-card essay-card">
+        <div class="q-meta">
+          <span class="q-num">سؤال مقالي 18</span>
+          <span class="q-tag">أداءات منزلية — الكتاب المدرسي</span>
+        </div>
+        <div class="q-text">س18: حدد الغرض والوسيلة الأنسب لكل من المواقف التالية: (1) إتاحة المواصفات التفصيلية لمنتج جديد، (2) إرسال حملة ترويجية مباشرة للعملاء الحاليين، (3) إعالم عدد كبير من الناس بالفيديو في آنٍ واحد.</div>
+        <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('ess-18', this)">👁️ إظهار الإجابة النموذجية</button>
+        <div id="ess-18" class="answer-box essay-answer">
+          <strong>الإجابة النموذجية:</strong>
+          <ul>
+            <li><strong>(1) إتاحة المواصفات التفصيلية واستخدامات منتج جديد في أي وقت:</strong> <strong>الموقع الإلكتروني</strong> (للعمق وتنظيم الصفحات).</li>
+            <li><strong>(2) إرسال معلومات حملة ترويجية مباشرة للعملاء الحاليين:</strong> <strong>البريد الإلكتروني أو الرسائل المباشرة</strong> (للتخصيص والتوصيل الفردي).</li>
+            <li><strong>(3) توصيل فيديو منتج جديد إلى عدد كبير من الناس في آنٍ واحد:</strong> <strong>التلفزيون</strong> (للانتشار الواسع بالصورة والصوت).</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <!-- Essay 19 -->
+    <div class="q-card-wrap">
+      <article class="q-card essay-card">
+        <div class="q-meta">
+          <span class="q-num">سؤال مقالي 19</span>
+          <span class="q-tag">تحليل القيود الرقمية</span>
+        </div>
+        <div class="q-text">س19: علّل: لماذا لا تصل معلومات الموقع الإلكتروني تلقائياً إلى المستخدمين في العادة، وكيف يمكن التغلب على هذا القيد؟</div>
+        <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('ess-19', this)">👁️ إظهار الإجابة النموذجية</button>
+        <div id="ess-19" class="answer-box essay-answer">
+          <strong>الإجابة النموذجية:</strong>
+          لأن الموقع الإلكتروني بطبيعته وسيلة «سحب للمعلومات» حيث ينتظر أن يقوم المستخدم بالبحث عنه وفتحه في المتصفح لرؤية محتواه، على عكس التلفزيون أو إشعارات التطبيقات الفورية. ويمكن التغلب على هذا القيد عبر تفعيل <strong>الإشعارات</strong> أو الربط مع قنوات نشطة مثل <strong>وسائل التواصل الاجتماعي</strong> أو <strong>البريد الإلكتروني</strong> لتنبيه الجمهور وتوجيههم لزيارة الموقع.
+        </div>
+      </article>
+    </div>
+
+    <!-- Essay 20 -->
+    <div class="q-card-wrap">
+      <article class="q-card essay-card">
+        <div class="q-meta">
+          <span class="q-num">سؤال مقالي 20</span>
+          <span class="q-tag">خلاصة الدرس وتطبيقها</span>
+        </div>
+        <div class="q-text">س20: اذكر الخلاصة الذهبية لاختيار الوسائط الإعلامية التي وردت في نهاية الدرس، واشرح كيف تطبقها عملياً عند التخطيط لحملة توعية مجتمعية.</div>
+        <button type="button" class="btn-toggle" aria-expanded="false" onclick="toggleAnswer('ess-20', this)">👁️ إظهار الإجابة النموذجية</button>
+        <div id="ess-20" class="answer-box essay-answer">
+          <strong>الإجابة النموذجية:</strong>
+          <ul>
+            <li><strong>الخلاصة الذهبية:</strong> «لا توجد وسيلة واحدة هي الأفضل لكل شيء — طابِق الوسيلة مع الغرض والجمهور، واجمع بين الوسائط بحيث تقوم كل واحدة بما تُجيده».</li>
+            <li><strong>التطبيق العملي:</strong> عند التخطيط لحملة توعية مجتمعية، نستخدم التلفزيون أو الراديو المحلي للانتشار الواسع، ووسائل التواصل الاجتماعي لتسريع المشاركة والتناقل الشفهي، والموقع الإلكتروني كمرجع شامل منظم بالتفاصيل ونماذج التسجيل، والملصقات المطبوعة للوصول لمن لا يملكون اتصالاً بالإنترنت.</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-title">جميع الحقوق محفوظة © <strong>منصة كودجي <bdi dir="ltr">(CodeG)</bdi> الرقمية</strong></div>
+    <div class="footer-meta">
+      <span>إعداد: مهندس أندرو مجدي</span>
+      <span class="contact-badge"><bdi dir="ltr">📞 01285529570</bdi></span>
+    </div>
+    <p class="sources-note">المصادر المعتمدة: الكتاب المدرسي (الترم الأول) وكتاب التقييمات والأداءات — الصف الثاني الثانوي (الوحدة الرابعة: الدرس الأول).</p>
+  </footer>
+
+  <script>
+    var answeredMap = {};
+    var allExpanded = false;
+
+    function toggleAnswer(id, btn) {
+      var answerBox = document.getElementById(id);
+      if (!answerBox) return;
+      var isOpen = answerBox.classList.contains('is-open');
+      var isEssay = answerBox.classList.contains('essay-answer');
+      var closedLabel = isEssay ? '👁️ إظهار الإجابة النموذجية' : '👁️ إظهار الإجابة';
+
+      if (isOpen) {
+        answerBox.classList.remove('is-open');
+        if (btn) {
+          btn.textContent = closedLabel;
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      } else {
+        answerBox.classList.add('is-open');
+        if (btn) {
+          btn.textContent = '🙈 إخفاء الإجابة';
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      }
+    }
+
+    function chooseOption(qNum, optIdx) {
+      var card = document.querySelector('[data-mcq="' + qNum + '"]');
+      if (!card) return;
+      var correctIdx = parseInt(card.getAttribute('data-answer'), 10);
+      var buttons = card.querySelectorAll('.opt-item');
+      var fb = document.getElementById('fb-' + qNum);
+
+      for (var i = 0; i < buttons.length; i++) {
+        buttons[i].classList.remove('opt-correct', 'opt-wrong');
+      }
+
+      if (optIdx === correctIdx) {
+        if (buttons[optIdx]) buttons[optIdx].classList.add('opt-correct');
+        if (fb) {
+          fb.textContent = '✔ أحسنت! إجابة صحيحة';
+          fb.className = 'feedback-pill is-correct';
+        }
+        answeredMap[qNum] = true;
+      } else {
+        if (buttons[optIdx]) buttons[optIdx].classList.add('opt-wrong');
+        if (buttons[correctIdx]) buttons[correctIdx].classList.add('opt-correct');
+        if (fb) {
+          fb.textContent = '✘ راجع الإجابة الصحيحة المظللة';
+          fb.className = 'feedback-pill is-wrong';
+        }
+        answeredMap[qNum] = false;
+      }
+
+      var boxId = 'mcq-' + qNum;
+      var box = document.getElementById(boxId);
+      var toggleBtn = card.querySelector('.btn-toggle');
+      if (box && !box.classList.contains('is-open')) {
+        toggleAnswer(boxId, toggleBtn);
+      }
+      updateStats();
+    }
+
+    function updateStats() {
+      var keys = Object.keys(answeredMap);
+      var totalAnswered = keys.length;
+      var totalCorrect = 0;
+      for (var i = 0; i < keys.length; i++) {
+        if (answeredMap[keys[i]] === true) {
+          totalCorrect++;
+        }
+      }
+      var statAnswered = document.getElementById('stat-answered');
+      var statCorrect = document.getElementById('stat-correct');
+      if (statAnswered) statAnswered.textContent = totalAnswered + ' / 30';
+      if (statCorrect) statCorrect.textContent = String(totalCorrect);
+    }
+
+    function toggleAllAnswers() {
+      allExpanded = !allExpanded;
+      var boxes = document.querySelectorAll('.answer-box');
+      for (var i = 0; i < boxes.length; i++) {
+        var box = boxes[i];
+        var card = box.closest('.q-card');
+        var btn = card ? card.querySelector('.btn-toggle') : null;
+        var isEssay = box.classList.contains('essay-answer');
+        if (allExpanded) {
+          box.classList.add('is-open');
+          if (btn) {
+            btn.textContent = '🙈 إخفاء الإجابة';
+            btn.setAttribute('aria-expanded', 'true');
+          }
+        } else {
+          box.classList.remove('is-open');
+          if (btn) {
+            btn.textContent = isEssay ? '👁️ إظهار الإجابة النموذجية' : '👁️ إظهار الإجابة';
+            btn.setAttribute('aria-expanded', 'false');
+          }
+        }
+      }
+      var masterBtn = document.getElementById('toggle-all-btn');
+      if (masterBtn) {
+        masterBtn.textContent = allExpanded ? '🙈 إخفاء جميع الإجابات' : '👁️ إظهار جميع الإجابات';
+      }
+    }
+
+    function resetProgress() {
+      answeredMap = {};
+      allExpanded = false;
+      var opts = document.querySelectorAll('.opt-item');
+      for (var i = 0; i < opts.length; i++) {
+        opts[i].classList.remove('opt-correct', 'opt-wrong');
+      }
+      var fbs = document.querySelectorAll('.feedback-pill');
+      for (var j = 0; j < fbs.length; j++) {
+        fbs[j].textContent = '';
+        fbs[j].className = 'feedback-pill';
+      }
+      var boxes = document.querySelectorAll('.answer-box');
+      for (var k = 0; k < boxes.length; k++) {
+        boxes[k].classList.remove('is-open');
+        var card = boxes[k].closest('.q-card');
+        var btn = card ? card.querySelector('.btn-toggle') : null;
+        var isEssay = boxes[k].classList.contains('essay-answer');
+        if (btn) {
+          btn.textContent = isEssay ? '👁️ إظهار الإجابة النموذجية' : '👁️ إظهار الإجابة';
+          btn.setAttribute('aria-expanded', 'false');
+        }
+      }
+      var masterBtn = document.getElementById('toggle-all-btn');
+      if (masterBtn) masterBtn.textContent = '👁️ إظهار جميع الإجابات';
+      updateStats();
+    }
+
+    function jumpToSection(id) {
+      var target = document.getElementById(id);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  </script>
+</body>
+</html>
